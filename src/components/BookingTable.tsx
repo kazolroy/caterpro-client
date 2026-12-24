@@ -45,7 +45,7 @@ export function BookingTable({ role, events }: { role: Role; events?: boolean })
       {loading && !data ? <Spinner /> : error ? <ErrorBox message={error} retry={reload} /> : !data?.items.length ? <Empty title="No bookings found" text="Bookings will appear here." /> : (
         <div className="panel overflow-x-auto p-0">
           <table className="table">
-            <thead><tr><th>Reference</th>{role !== "customer" && <th>Customer</th>}<th>Package</th><th>Event</th>{role !== "customer" && <th>Location</th>}<th>Guests</th><th>Total</th><th>Payment</th><th>Status</th><th>Actions</th></tr></thead>
+            <thead><tr><th>Reference</th>{role !== "customer" && <th>Customer</th>}<th>Package</th><th>Event</th>{role !== "customer" && <th className="hidden 2xl:table-cell">Location</th>}<th>Guests</th><th>Total</th><th>Payment</th><th>Status</th><th>Actions</th></tr></thead>
             <tbody>
               {data.items.map((b) => (
                 <tr key={b._id} className="hover:bg-base-200">
@@ -53,7 +53,7 @@ export function BookingTable({ role, events }: { role: Role; events?: boolean })
                   {role !== "customer" && <td>{b.customer?.name}</td>}
                   <td>{b.packageSnapshot.name}</td>
                   <td className="whitespace-nowrap">{date(b.eventDate)}<br /><span className="text-xs opacity-60">{b.eventType}{events && ` · ${phase(b)}`}</span></td>
-                  {role !== "customer" && <td className="max-w-48 truncate" title={b.location}>{b.location}</td>}
+                  {role !== "customer" && <td className="hidden max-w-48 truncate 2xl:table-cell" title={b.location}>{b.location}</td>}
                   <td>{b.guestCount}</td><td className="whitespace-nowrap">{bdt(b.totalAmount)}</td>
                   <td><Payment booking={b} /></td><td><Status value={b.status} /></td>
                   <td><div className="flex items-center gap-2 whitespace-nowrap"><Link className="btn btn-xs btn-outline btn-primary" href={`/dashboard/${role}/bookings/${b._id}`}>{role === "customer" && b.status === "completed" && ["pending", "failed"].includes(b.paymentStatus) ? "View & pay" : "View"}</Link><BookingActions booking={b} role={role} done={reload} /></div></td>
