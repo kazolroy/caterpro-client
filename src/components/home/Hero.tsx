@@ -19,10 +19,10 @@ export function Hero() {
           </div>
         </motion.div>
         <motion.div className="grid grid-cols-5 gap-4" initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.7 }}>
-          <Img src={photo("1555244162-803834f70033")} alt="Catering buffet with chafing dishes" className="col-span-3 h-80 w-full rounded-t-full sm:h-[30rem]" />
+          <Img eager src={photo("1555244162-803834f70033")} alt="Catering buffet with chafing dishes" className="col-span-3 h-80 w-full rounded-t-full sm:h-[30rem]" />
           <div className="col-span-2 flex flex-col justify-end gap-4">
-            <Img src={photo("1763376360111-3597e5877517")} alt="Chef arranging small plates" className="h-36 w-full rounded-box sm:h-56" />
-            <Img src={photo("1511795409834-ef04bbd61622")} alt="Elegant event table setting" className="h-36 w-full rounded-box sm:h-56" />
+            <Img eager src={photo("1763376360111-3597e5877517")} alt="Chef arranging small plates" className="h-36 w-full rounded-box sm:h-56" />
+            <Img eager src={photo("1511795409834-ef04bbd61622")} alt="Elegant event table setting" className="h-36 w-full rounded-box sm:h-56" />
           </div>
         </motion.div>
       </div>

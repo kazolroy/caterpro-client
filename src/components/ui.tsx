@@ -5,12 +5,15 @@ import { motion } from "motion/react";
 import { AlertTriangle, Inbox } from "lucide-react";
 import { label, paymentLabel } from "@/lib/format";
 
-export function Img({ src, alt, className = "" }: { src?: string | null; alt: string; className?: string }) {
+export function Img({ src, alt, className = "", eager }: { src?: string | null; alt: string; className?: string; eager?: boolean }) {
+  const fallback = (el: HTMLImageElement) => { if (!el.src.endsWith("/logo.svg")) el.src = "/logo.svg"; };
   return (
     // Plain img: catering managers may paste images from any host.
     // eslint-disable-next-line @next/next/no-img-element
-    <img src={src || "/logo.svg"} alt={alt} loading="lazy" referrerPolicy="no-referrer" className={`bg-base-300 object-cover ${className}`}
-      onError={(e) => { if (!e.currentTarget.src.endsWith("/logo.svg")) e.currentTarget.src = "/logo.svg"; }} />
+    <img src={src || "/logo.svg"} alt={alt} loading={eager ? "eager" : "lazy"} referrerPolicy="no-referrer" className={`bg-base-300 object-cover ${className}`}
+      // The ref also catches images that failed before React hydrated.
+      ref={(el) => { if (el?.complete && el.naturalWidth === 0 && el.loading !== "lazy") fallback(el); }}
+      onError={(e) => fallback(e.currentTarget)} />
   );
 }
 export const Spinner = ({ text = "Loading..." }) => (
