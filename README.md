@@ -2,7 +2,7 @@
 
 **CaterPro** is a catering service management platform: customers compare packages, book for an event and pay only after it is served; caterers manage packages and events; admins run the platform.
 
-**Live site:** _add your deployed URL_ · **Server repository:** _add link_
+**Live site:** https://caterpro-client-eta.vercel.app · **Server repository:** https://github.com/kazolroy/caterpro-server
 
 ## Key features
 - BetterAuth (e-mail/password and Google) with MongoDB adapter and JWT plugin; role-guarded routes that survive refresh
