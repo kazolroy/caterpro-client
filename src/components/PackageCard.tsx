@@ -12,15 +12,15 @@ export function PackageCard({ pkg }: { pkg: Pkg }) {
         <Img src={pkg.images[0]} alt={pkg.name} className="size-full transition duration-500 group-hover:scale-105" />
         <span className="badge badge-accent absolute left-3 top-3 font-semibold">{pkg.category?.name}</span>
       </div>
-      <div className="flex flex-1 flex-col gap-2 p-5">
-        <h3 className="line-clamp-1 text-xl font-semibold">{pkg.name}</h3>
+      <div className="flex flex-1 flex-col gap-2 p-4">
+        <h3 className="line-clamp-1 text-lg font-semibold">{pkg.name}</h3>
         <p className="line-clamp-2 min-h-10 text-sm text-base-content/70">{pkg.shortDescription}</p>
-        <p className="flex items-center justify-between text-sm">
-          <span className="flex items-center gap-1"><Users className="size-4" />Min {pkg.minGuests} guests</span>
-          {!!pkg.reviewCount && <span className="flex items-center gap-1"><Star className="size-4 fill-accent text-accent" />{pkg.rating?.toFixed(1)} ({pkg.reviewCount})</span>}
+        <p className="flex items-center justify-between text-xs">
+          <span className="flex items-center gap-1"><Users className="size-3.5" />Min {pkg.minGuests} guests</span>
+          {!!pkg.reviewCount && <span className="flex items-center gap-1"><Star className="size-3.5 fill-accent text-accent" />{pkg.rating?.toFixed(1)} ({pkg.reviewCount})</span>}
         </p>
-        <div className="mt-auto flex items-center justify-between border-t border-dashed border-base-300 pt-3">
-          <p><span className="font-display text-2xl font-semibold text-primary">{bdt(pkg.pricePerPerson)}</span><span className="text-xs"> / person</span></p>
+        <div className="mt-auto flex flex-wrap items-center justify-between gap-2 border-t border-dashed border-base-300 pt-3">
+          <p className="whitespace-nowrap"><span className="font-display text-xl font-semibold text-primary">{bdt(pkg.pricePerPerson)}</span><span className="text-xs"> / person</span></p>
           <Link href={`/packages/${pkg._id}`} className="btn btn-primary btn-sm">View Details</Link>
         </div>
       </div>

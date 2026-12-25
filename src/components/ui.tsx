@@ -22,8 +22,8 @@ export const Spinner = ({ text = "Loading..." }) => (
     <p className="text-sm text-base-content/70">{text}</p>
   </div>
 );
-export const CardSkeletons = ({ count = 6 }) => (
-  <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3" aria-busy="true">
+export const CardSkeletons = ({ count = 8 }) => (
+  <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4" aria-busy="true">
     {Array.from({ length: count }, (_, i) => <div key={i} className="skeleton h-96" />)}
   </div>
 );

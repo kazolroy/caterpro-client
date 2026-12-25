@@ -6,15 +6,15 @@ import { PackageCard } from "../PackageCard";
 import { CardSkeletons, Empty, ErrorBox, Img, Reveal } from "../ui";
 
 export function Featured() {
-  const { data, loading, error, reload } = useApi<Paged<Pkg>>("/packages?featured=1&limit=6", false);
+  const { data, loading, error, reload } = useApi<Paged<Pkg>>("/packages?featured=1&limit=4", false);
   return (
     <section className="wrap py-16">
       <h2 className="text-3xl font-semibold">Featured catering packages</h2>
       <p className="mb-8 mt-2 text-base-content/70">Fixed prices per person, with every dish listed.</p>
-      {loading ? <CardSkeletons count={3} /> : error ? <ErrorBox message={error} retry={reload} /> : !data?.items.length ? (
+      {loading ? <CardSkeletons count={4} /> : error ? <ErrorBox message={error} retry={reload} /> : !data?.items.length ? (
         <Empty title="No packages yet" text="Our partners are preparing their menus. Please check back soon." />
       ) : (
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">{data.items.map((p, i) => <Reveal key={p._id} delay={(i % 3) * 0.08}><PackageCard pkg={p} /></Reveal>)}</div>
+        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">{data.items.map((p, i) => <Reveal key={p._id} delay={(i % 4) * 0.08} className="h-full"><PackageCard pkg={p} /></Reveal>)}</div>
       )}
       <div className="mt-8 text-center"><Link href="/packages" className="btn btn-outline btn-primary">See all packages</Link></div>
     </section>

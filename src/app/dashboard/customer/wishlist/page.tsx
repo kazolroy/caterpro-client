@@ -11,10 +11,10 @@ export default function Page() {
   return (
     <>
       <PageTitle title="Wishlist" />
-      {loading ? <CardSkeletons count={3} /> : error ? <ErrorBox message={error} retry={reload} /> : !data?.length ? (
+      {loading ? <CardSkeletons count={4} /> : error ? <ErrorBox message={error} retry={reload} /> : !data?.length ? (
         <Empty title="Nothing saved yet" action={<Link href="/dashboard/customer/packages" className="btn btn-primary btn-sm">Explore packages</Link>} />
       ) : (
-        <div className="grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
+        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
           {data.map((p) => <div key={p._id} className="flex flex-col gap-2"><PackageCard pkg={p} /><ActionButton path={`/wishlist/${p._id}`} method="POST" done={reload} className="btn btn-sm btn-ghost">Remove</ActionButton></div>)}
         </div>
       )}

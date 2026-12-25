@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Toaster } from "react-hot-toast";
 import "@fontsource-variable/fraunces";
+import "@fontsource-variable/fraunces/wght-italic.css";
 import "@fontsource-variable/plus-jakarta-sans";
 import "./globals.css";
 
@@ -11,8 +12,8 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" data-theme="caterpro">
-      <body className="bg-base-200 antialiased">
+    <html lang="en" data-theme="caterpro" data-scroll-behavior="smooth">
+      <body className="bg-base-200 antialiased" suppressHydrationWarning>
         {children}
         <Toaster position="top-center" />
       </body>

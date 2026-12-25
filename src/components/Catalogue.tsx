@@ -55,10 +55,10 @@ export function Catalogue() {
         <button className="btn btn-outline btn-primary" onClick={clear}>Clear filters</button>
       </div>
       {data && <p className="mb-4 text-sm font-medium">{data.total} package{data.total === 1 ? "" : "s"} available</p>}
-      {loading ? <CardSkeletons /> : error ? <ErrorBox message={error} retry={reload} /> : !data?.items.length ? (
+      {loading ? <CardSkeletons count={8} /> : error ? <ErrorBox message={error} retry={reload} /> : !data?.items.length ? (
         <Empty title="No packages match" text="Try a different name, category or price range." action={<button className="btn btn-primary btn-sm" onClick={clear}>Clear filters</button>} />
       ) : (
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">{data.items.map((p) => <PackageCard key={p._id} pkg={p} />)}</div>
+        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">{data.items.map((p) => <PackageCard key={p._id} pkg={p} />)}</div>
       )}
       {data && <Pagination page={data.page} pages={data.pages} onPage={(p) => update({ page: String(p) })} />}
     </>
